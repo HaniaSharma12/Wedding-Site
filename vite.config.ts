@@ -1,30 +1,44 @@
-import { defineConfig } from 'vite';
+import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
-import obfuscatorPlugin from 'vite-plugin-javascript-obfuscator';
+import fs from 'fs';
 import path from 'path';
+import {defineConfig} from 'vite';
 
-export default defineConfig({
-  plugins: [
-    react(),
-    obfuscatorPlugin({
-      apply: 'build', // Sirf deploy/build karte waqt code obfuscate hoga
-      exclude: [/node_modules/], // External libraries ko chhod kar sirf aapka code protect hoga
-      options: {
-        compact: true,
-        controlFlowFlattening: true,
-        stringArray: true,
-        stringArrayEncoding: ['base64'],
-        // Agar aap chahti hain ke code sirf aapki website par chale, to niche wali line se '//' hata kar apna Netlify link likhein:
-        // domainLock: ['aapki-website.netlify.app'],
+export default defineConfig(() => {
+  return {
+    plugins: [
+      react(),
+      tailwindcss(),
+      // Copies src/assets into dist/ so root-relative URLs like
+      // "/src/assets/images/..." (e.g. generate_image output) still resolve
+      // in production builds. Do not remove.
+      {
+        name: 'copy-unbundled-src-assets',
+        apply: 'build',
+        closeBundle(error?: Error): void {
+          if (error) {
+            return;
+          }
+          const distDir = path.resolve(__dirname, 'dist');
+          const srcAssets = path.resolve(__dirname, 'src/assets');
+          const distAssets = path.resolve(distDir, 'src/assets');
+          if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
+            fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
+          }
+        },
       },
-    }),
-  ],
-  resolve: {
-    alias: {
-      '@': path.resolve(__dirname, './'),
+    ],
+    resolve: {
+      alias: {
+        '@': path.resolve(__dirname, '.'),
+      },
     },
-  },
-  build: {
-    sourcemap: false, // Is se browser ke Inspect/DevTools mein aapka asal TypeScript code nahi dikhega
-  },
+    server: {
+      // HMR is disabled in AI Studio via DISABLE_HMR env var.
+      // Do not modify—file watching is disabled to prevent flickering during agent edits.
+      hmr: process.env.DISABLE_HMR !== 'true',
+      // Disable file watching when DISABLE_HMR is true to save CPU during agent edits.
+      watch: process.env.DISABLE_HMR === 'true' ? null : {},
+    },
+  };
 });
