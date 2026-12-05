@@ -1,0 +1,6 @@
+{
+  "name": "Ambreen & Shehzad — A Fairytale Wedding Celebration",
+  "description": "An interactive fairytale wedding celebration website honoring Ambreen and Shehzad as their wedding date is fixed for 17 January 2027.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

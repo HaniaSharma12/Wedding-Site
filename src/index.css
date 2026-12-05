@@ -1,0 +1,438 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  /* Day Mode — Pink Fairytale Kingdom Background across themes, Pink Fairytale as default */
+  :root,
+  [data-theme="pink"] {
+    --color-bg: #fdeaf2;
+    --color-surface: #fad8e6;
+    --color-surface-elevated: #fff4f9;
+    --color-lavender: #f4cfe1;
+    --color-blush: #f7c9dd;
+    --color-lilac: #f9dfec;
+    --color-sky: #f5e2ef;
+    --color-rosegold: #c99b9b;
+    --color-rosegold-strong: #9e627a;
+    --color-accent: #8e244d;
+    --color-accent-soft: #ad3d67;
+    --color-rose-velvet: #8b1b2b;
+    --color-hydrangea: #faf3e8;
+    --color-ink: #341524;
+    --color-ink-muted: #693b50;
+    --color-border: rgba(173, 102, 128, 0.24);
+    --color-border-strong: rgba(173, 102, 128, 0.42);
+    --color-glass: rgba(253, 234, 242, 0.88);
+    --color-glow: rgba(247, 201, 221, 0.72);
+    --gold-solid: #c99b9b;
+    --gold-gradient: none;
+    --gold-light-gradient: none;
+    --hero-gradient: linear-gradient(180deg, rgba(58, 18, 38, 0.32) 0%, rgba(68, 22, 46, 0.45) 55%, rgba(253, 234, 242, 0.96) 100%);
+  }
+
+  [data-theme="lavender"] {
+    --color-bg: #fbeaf4;
+    --color-surface: #f4d8eb;
+    --color-surface-elevated: #fff4fa;
+    --color-lavender: #e4c6ec;
+    --color-blush: #f6cfe4;
+    --color-lilac: #f2dcf0;
+    --color-sky: #eedef6;
+    --color-rosegold: #c99b9b;
+    --color-rosegold-strong: #94637e;
+    --color-accent: #7a2d66;
+    --color-accent-soft: #964981;
+    --color-rose-velvet: #8e1e2e;
+    --color-hydrangea: #f8f2e8;
+    --color-ink: #31172a;
+    --color-ink-muted: #643c59;
+    --color-border: rgba(154, 96, 138, 0.24);
+    --color-border-strong: rgba(154, 96, 138, 0.4);
+    --color-glass: rgba(251, 234, 244, 0.88);
+    --color-glow: rgba(235, 198, 232, 0.68);
+    --gold-solid: #c99b9b;
+    --gold-gradient: none;
+    --gold-light-gradient: none;
+    --hero-gradient: linear-gradient(180deg, rgba(52, 20, 44, 0.3) 0%, rgba(64, 24, 52, 0.42) 55%, rgba(251, 234, 244, 0.96) 100%);
+  }
+
+  [data-theme="frozen"] {
+    --color-bg: #fcebf3;
+    --color-surface: #f5dae8;
+    --color-surface-elevated: #fff5fa;
+    --color-lavender: #e2d4ef;
+    --color-blush: #f6cfe2;
+    --color-lilac: #f2e2f3;
+    --color-sky: #e5e8f8;
+    --color-rosegold: #ba8f86;
+    --color-rosegold-strong: #8e5f70;
+    --color-accent: #73395d;
+    --color-accent-soft: #8f5278;
+    --color-rose-velvet: #892133;
+    --color-hydrangea: #f6f1ea;
+    --color-ink: #2c1828;
+    --color-ink-muted: #5d3f54;
+    --color-border: rgba(143, 98, 128, 0.22);
+    --color-border-strong: rgba(143, 98, 128, 0.38);
+    --color-glass: rgba(252, 235, 243, 0.88);
+    --color-glow: rgba(236, 208, 228, 0.68);
+    --gold-solid: #ba8f86;
+    --gold-gradient: none;
+    --gold-light-gradient: none;
+    --hero-gradient: linear-gradient(180deg, rgba(46, 20, 40, 0.3) 0%, rgba(58, 25, 48, 0.42) 55%, rgba(252, 235, 243, 0.96) 100%);
+  }
+
+  [data-theme="garden"] {
+    --color-bg: #fcebf1;
+    --color-surface: #f6dae4;
+    --color-surface-elevated: #fff5f8;
+    --color-lavender: #ecd4dd;
+    --color-blush: #f5ccd9;
+    --color-lilac: #f6e0e7;
+    --color-sky: #f3e4e8;
+    --color-rosegold: #be8b7b;
+    --color-rosegold-strong: #925c6b;
+    --color-accent: #7b2944;
+    --color-accent-soft: #974660;
+    --color-rose-velvet: #891c2b;
+    --color-hydrangea: #f6f1e6;
+    --color-ink: #2e1720;
+    --color-ink-muted: #5f3c49;
+    --color-border: rgba(151, 90, 112, 0.22);
+    --color-border-strong: rgba(151, 90, 112, 0.38);
+    --color-glass: rgba(252, 235, 241, 0.88);
+    --color-glow: rgba(242, 200, 214, 0.66);
+    --gold-solid: #be8b7b;
+    --gold-gradient: none;
+    --gold-light-gradient: none;
+    --hero-gradient: linear-gradient(180deg, rgba(48, 18, 30, 0.3) 0%, rgba(60, 22, 38, 0.42) 55%, rgba(252, 235, 241, 0.96) 100%);
+  }
+
+  /* Night Mode Overrides — Deep Velvet Rose-Pink Background + Luminous Champagne Gold */
+  html.dark,
+  html.dark[data-theme="pink"] {
+    --color-bg: #2b101e;
+    --color-surface: #3b172a;
+    --color-surface-elevated: #4b1f37;
+    --color-lavender: #612947;
+    --color-blush: #6b2b4a;
+    --color-lilac: #4f2039;
+    --color-sky: #49233d;
+    --color-rosegold: #dfb5b8;
+    --color-rosegold-strong: #f6dce8;
+    --color-accent: #e59eb9;
+    --color-accent-soft: #d182a1;
+    --color-rose-velvet: #d94c64;
+    --color-hydrangea: #f5ecdc;
+    --color-ink: #fff9fc;
+    --color-ink-muted: #e5bfd0;
+    --color-border: rgba(246, 201, 221, 0.22);
+    --color-border-strong: rgba(246, 201, 221, 0.38);
+    --color-glass: rgba(43, 16, 30, 0.88);
+    --color-glow: rgba(229, 130, 174, 0.34);
+    --gold-solid: #f6dce8;
+    --gold-gradient: none;
+    --gold-light-gradient: none;
+    --hero-gradient: linear-gradient(180deg, rgba(38, 12, 26, 0.4) 0%, rgba(43, 16, 30, 0.52) 55%, rgba(43, 16, 30, 0.98) 100%);
+  }
+
+  html.dark[data-theme="lavender"] {
+    --color-bg: #2e1224;
+    --color-surface: #3e1931;
+    --color-surface-elevated: #4e213f;
+    --color-lavender: #662e54;
+    --color-blush: #6b2b4e;
+    --color-lilac: #522243;
+    --color-sky: #4a2648;
+    --color-rosegold: #dfb5b8;
+    --color-rosegold-strong: #f6dce8;
+    --color-accent: #e5a4cb;
+    --color-accent-soft: #cc88b2;
+    --color-rose-velvet: #d94c64;
+    --color-hydrangea: #f5ecdc;
+    --color-ink: #fff9fc;
+    --color-ink-muted: #e2bfd5;
+    --color-border: rgba(246, 201, 228, 0.22);
+    --color-border-strong: rgba(246, 201, 228, 0.38);
+    --color-glass: rgba(46, 18, 36, 0.88);
+    --color-glow: rgba(220, 136, 190, 0.34);
+    --gold-solid: #f6dce8;
+    --gold-gradient: none;
+    --gold-light-gradient: none;
+    --hero-gradient: linear-gradient(180deg, rgba(40, 14, 30, 0.4) 0%, rgba(46, 18, 36, 0.52) 55%, rgba(46, 18, 36, 0.98) 100%);
+  }
+
+  html.dark[data-theme="frozen"] {
+    --color-bg: #2a1122;
+    --color-surface: #39182f;
+    --color-surface-elevated: #48203d;
+    --color-lavender: #5b2b4e;
+    --color-blush: #662a4b;
+    --color-lilac: #4c2140;
+    --color-sky: #44274a;
+    --color-rosegold: #dfb5b8;
+    --color-rosegold-strong: #f6dce8;
+    --color-accent: #e2a4c6;
+    --color-accent-soft: #c986ad;
+    --color-rose-velvet: #d94c64;
+    --color-hydrangea: #f5ecdc;
+    --color-ink: #fff9fc;
+    --color-ink-muted: #e0bed2;
+    --color-border: rgba(246, 201, 225, 0.22);
+    --color-border-strong: rgba(246, 201, 225, 0.38);
+    --color-glass: rgba(42, 17, 34, 0.88);
+    --color-glow: rgba(215, 138, 185, 0.32);
+    --gold-solid: #f6dce8;
+    --gold-gradient: none;
+    --gold-light-gradient: none;
+    --hero-gradient: linear-gradient(180deg, rgba(36, 12, 28, 0.4) 0%, rgba(42, 17, 34, 0.52) 55%, rgba(42, 17, 34, 0.98) 100%);
+  }
+
+  html.dark[data-theme="garden"] {
+    --color-bg: #2d111e;
+    --color-surface: #3d1829;
+    --color-surface-elevated: #4d2035;
+    --color-lavender: #602a42;
+    --color-blush: #692944;
+    --color-lilac: #4f2036;
+    --color-sky: #472235;
+    --color-rosegold: #dfb5b8;
+    --color-rosegold-strong: #f6dce8;
+    --color-accent: #e79fb7;
+    --color-accent-soft: #cf829c;
+    --color-rose-velvet: #d94c64;
+    --color-hydrangea: #f5ecdc;
+    --color-ink: #fff9fc;
+    --color-ink-muted: #e3becb;
+    --color-border: rgba(246, 201, 218, 0.22);
+    --color-border-strong: rgba(246, 201, 218, 0.38);
+    --color-glass: rgba(45, 17, 30, 0.88);
+    --color-glow: rgba(224, 130, 164, 0.32);
+    --gold-solid: #f6dce8;
+    --gold-gradient: none;
+    --gold-light-gradient: none;
+    --hero-gradient: linear-gradient(180deg, rgba(38, 12, 24, 0.4) 0%, rgba(45, 17, 30, 0.52) 55%, rgba(45, 17, 30, 0.98) 100%);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    overflow-x: clip;
+    transition: background-color 450ms cubic-bezier(0.16, 1, 0.3, 1), color 350ms ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    text-wrap: balance;
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    outline: none;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+.font-serif-display {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+.font-script {
+  font-family: "Great Vibes", "Cormorant Garamond", cursive;
+}
+
+.font-arabic {
+  font-family: "Amiri", "Traditional Arabic", serif;
+}
+
+.font-sans-body {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Clean White & High-Contrast Headings & Couple Names */
+.text-golden {
+  color: var(--color-ink);
+}
+
+.text-golden-light {
+  color: #fff9fc;
+  filter: drop-shadow(0 2px 10px rgba(24, 8, 16, 0.42));
+}
+
+.text-golden-dark {
+  color: #341524;
+}
+
+/* 3D Utility Classes */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Dreamy Animations (Compositor-only: transform & opacity) */
+@keyframes floatSlow {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(0, -14px, 0) rotate(1.5deg); }
+}
+
+@keyframes floatCloud {
+  0% { transform: translate3d(-6%, 0, 0); }
+  50% { transform: translate3d(6%, -4px, 0); }
+  100% { transform: translate3d(-6%, 0, 0); }
+}
+
+@keyframes wingFlutter {
+  0%, 100% { transform: scaleX(1) rotate(0deg); }
+  50% { transform: scaleX(0.35) rotate(2deg); }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.82); }
+  50% { opacity: 0.95; transform: scale(1.18); }
+}
+
+@keyframes petalFall {
+  0% { transform: translate3d(0, -10%, 0) rotate(0deg); opacity: 0; }
+  12% { opacity: 0.85; }
+  88% { opacity: 0.65; }
+  100% { transform: translate3d(42px, 110vh, 0) rotate(260deg); opacity: 0; }
+}
+
+@keyframes flameFlicker {
+  0%, 100% { transform: scale(1) rotate(-2deg); opacity: 0.95; }
+  35% { transform: scale(1.08, 0.96) rotate(3deg); opacity: 1; }
+  70% { transform: scale(0.95, 1.07) rotate(-1deg); opacity: 0.9; }
+}
+
+@keyframes lanternRise {
+  0% { transform: translate3d(0, 0, 0) scale(0.94); opacity: 0; }
+  10% { opacity: 1; }
+  50% { transform: translate3d(18px, -180px, 0) scale(0.82); opacity: 0.96; }
+  100% { transform: translate3d(-14px, -370px, 0) scale(0.62); opacity: 0.85; }
+}
+
+@keyframes gentlePulseGlow {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 0.95; transform: scale(1.06); }
+}
+
+@keyframes shimmerLine {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes fadeIn {
+  0% { opacity: 0; transform: translate3d(12px, 0, 0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.animate-cloud-slow {
+  animation: floatCloud 22s ease-in-out infinite;
+}
+
+.animate-cloud-reverse {
+  animation: floatCloud 28s ease-in-out infinite reverse;
+}
+
+.animate-wing {
+  animation: wingFlutter 0.42s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.animate-twinkle {
+  animation: twinkle 3.6s ease-in-out infinite;
+}
+
+.animate-flame {
+  animation: flameFlicker 0.9s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.animate-glow-soft {
+  animation: gentlePulseGlow 4.5s ease-in-out infinite;
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-float-slow,
+  .animate-cloud-slow,
+  .animate-cloud-reverse,
+  .animate-wing,
+  .animate-twinkle,
+  .animate-flame,
+  .animate-glow-soft {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* Subtle surface hairline shadow */
+.royal-card {
+  background-color: var(--color-surface-elevated);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 10px 30px -14px rgba(52, 21, 36, 0.1);
+}
+
+html.dark .royal-card {
+  box-shadow: 0 12px 32px -14px rgba(14, 4, 10, 0.52);
+}
+
+.royal-glass {
+  background-color: var(--color-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--color-border);
+}
+
+/* Fine floral section divider */
+.hairline-rule {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-solid), transparent);
+  opacity: 0.45;
+}
